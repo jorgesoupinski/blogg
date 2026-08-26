@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Ultra-Performático</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Execução Imediata (Bloqueia totalmente o Flash de Tela Branca) -->
+  <script>
+    (function() {
+      const p = localStorage.getItem('theme-pref');
+      const s = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const t = p === 'dark' || (!p && s) ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+  <header style="padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+    <h2>Meu Blog</h2>
+    <!-- Elemento Web Customizado -->
+    <ultra-theme-toggle></ultra-theme-toggle>
+  </header>
+
+  <script src="theme-toggle.js"></script>
+</body>
+</html>
