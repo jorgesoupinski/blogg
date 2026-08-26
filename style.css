@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;800&display=swap');
-
+/* VARIÁVEIS DE TEMA */
 :root[data-theme="dark"] {
   --bg-color: #0d1117;
   --card-bg: #161b22;
@@ -8,9 +7,8 @@
   --accent: #58a6ff;
   --border: #30363d;
   --code-bg: #010409;
-  --token-keyword: #ff7b72;
-  --token-string: #a5d6ff;
-  --token-function: #d2a8ff;
+  --correct: #238636;
+  --wrong: #da3633;
 }
 
 :root[data-theme="light"] {
@@ -21,20 +19,25 @@
   --accent: #0969da;
   --border: #d0d7de;
   --code-bg: #f6f8fa;
-  --token-keyword: #cf222e;
-  --token-string: #0a3069;
-  --token-function: #8250df;
+  --correct: #1f883d;
+  --wrong: #cf222e;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
 
 body {
   background-color: var(--bg-color);
   color: var(--text-main);
   font-family: 'Inter', system-ui, sans-serif;
   transition: background-color 0.2s, color 0.2s;
+  line-height: 1.5;
 }
 
+/* HEADER */
 header {
   display: flex;
   justify-content: space-between;
@@ -47,6 +50,9 @@ header {
   z-index: 100;
 }
 
+.logo { font-size: 1.25rem; font-weight: 800; }
+.logo span { color: var(--accent); }
+
 .btn-theme {
   background: transparent;
   color: var(--accent);
@@ -58,43 +64,20 @@ header {
   transition: all 0.2s;
 }
 
-.btn-theme:hover { background: var(--accent); color: #fff; }
-
-.container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-
-/* Filtros de Categoria */
-.filters { display: flex; gap: 0.5rem; margin-bottom: 2rem; }
-.filter-btn {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  padding: 0.4rem 0.8rem;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 0.85rem;
-}
-.filter-btn.active {
-  border-color: var(--accent);
-  color: var(--accent);
-  font-weight: 600;
+.btn-theme:hover {
+  background: var(--accent);
+  color: #ffffff;
 }
 
-/* Post Cards */
+.container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+
+/* POST CARDS */
 .post {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.post-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.75rem;
 }
 
 .tag {
@@ -104,37 +87,72 @@ header {
   border-radius: 4px;
   font-size: 0.75rem;
   font-weight: 600;
+  display: inline-block;
+  margin-bottom: 0.5rem;
 }
 
-.read-time { font-size: 0.8rem; color: var(--text-muted); }
-
-/* Blocos de Código e Sintaxe */
-.code-wrapper { position: relative; margin: 1rem 0; }
-
-pre {
-  background: var(--code-bg);
-  border: 1px solid var(--border);
-  padding: 1rem;
-  border-radius: 6px;
-  overflow-x: auto;
-  font-family: 'Fira Code', monospace;
-  font-size: 0.85rem;
-}
-
-.copy-btn {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
+/* ESTILO DO QUIZ V OU F */
+.quiz-card {
   background: var(--card-bg);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  cursor: pointer;
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
 }
 
-/* Tokens de Sintaxe */
-.kw { color: var(--token-keyword); font-weight: bold; }
-.str { color: var(--token-string); }
-.fn { color: var(--token-function); }
+.quiz-header {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.quiz-question {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.quiz-options {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.quiz-btn {
+  padding: 0.6rem 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text-main);
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quiz-btn:hover { border-color: var(--accent); }
+
+.quiz-feedback {
+  font-weight: 600;
+  font-size: 0.95rem;
+  min-height: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.feedback-correct { color: var(--correct); }
+.feedback-wrong { color: var(--wrong); }
+
+.quiz-next-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
