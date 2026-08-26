@@ -1,43 +1,67 @@
+// TEMA LIGHT/DARK
 const html = document.documentElement;
 const themeBtn = document.getElementById('theme-btn');
 
-// 1. Gestão de Temas com LocalStorage
-const savedTheme = localStorage.getItem('theme') || 
-  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-
-function applyTheme(theme) {
-  html.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
-  themeBtn.textContent = theme === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
-}
-
-applyTheme(savedTheme);
 themeBtn.addEventListener('click', () => {
   const current = html.getAttribute('data-theme');
-  applyTheme(current === 'dark' ? 'light' : 'dark');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  themeBtn.textContent = next === 'dark' ? '☀️ Modo Claro' : '🌙 Modo Escuro';
 });
 
-// 2. Botão de Copiar Código
-document.querySelectorAll('.copy-btn').forEach(button => {
-  button.addEventListener('click', () => {
-    const code = button.nextElementSibling.innerText;
-    navigator.clipboard.writeText(code).then(() => {
-      button.textContent = 'Copiado!';
-      setTimeout(() => button.textContent = 'Copiar', 2000);
-    });
-  });
-});
+// BANCO DE PERGUNTAS DO QUIZ
+const questions = [
+  {
+    question: "Em JavaScript, a expressão <code>0 == '0'</code> retorna <code>true</code>?",
+    answer: true,
+    explanation: "Correto! O operador '==' realiza coerção de tipos antes de comparar."
+  },
+  {
+    question: "CSS Grid só pode ser usado para criar layouts de uma única linha ou coluna.",
+    answer: false,
+    explanation: "Incorreto! O Flexbox é focado em 1D, enquanto o CSS Grid é feito para layouts 2D."
+  },
+  {
+    question: "A palavra-chave <code>const</code> impede que um objeto seja modificado.",
+    answer: false,
+    explanation: "Incorreto! O <code>const</code> impede a reatribuição da variável, mas as propriedades do objeto ainda podem ser alteradas."
+  }
+];
 
-// 3. Filtro Interativo por Categoria
-function filterPosts(category) {
-  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-  event.target.classList.add('active');
+let currentIndex = 0;
 
-  document.querySelectorAll('.post').forEach(post => {
-    if (category === 'all' || post.dataset.category === category) {
-      post.style.display = 'flex';
-    } else {
-      post.style.display = 'none';
-    }
-  });
+function loadQuestion() {
+  const q = questions[currentIndex];
+  document.getElementById('quiz-q').innerHTML = q.question;
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('next-btn').style.display = 'none';
+  
+  const buttons = document.querySelectorAll('.quiz-options .quiz-btn');
+  buttons.forEach(btn => btn.disabled = false);
 }
+
+function checkAnswer(userAnswer) {
+  const q = questions[currentIndex];
+  const feedback = document.getElementById('quiz-feedback');
+  const buttons = document.querySelectorAll('.quiz-options .quiz-btn');
+  
+  buttons.forEach(btn => btn.disabled = true);
+
+  if (userAnswer === q.answer) {
+    feedback.textContent = `✅ ${q.explanation}`;
+    feedback.className = "quiz-feedback feedback-correct";
+  } else {
+    feedback.textContent = `❌ ${q.explanation}`;
+    feedback.className = "quiz-feedback feedback-wrong";
+  }
+
+  document.getElementById('next-btn').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  currentIndex = (currentIndex + 1) % questions.length;
+  loadQuestion();
+}
+
+// Inicializa a primeira pergunta ao carregar a página
+loadQuestion();
