@@ -1,29 +1,68 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog Ultra-Performático</title>
+  <title>DevBlog - Snippets e Código</title>
   <link rel="stylesheet" href="style.css">
-
-  <!-- Execução Imediata (Bloqueia totalmente o Flash de Tela Branca) -->
-  <script>
-    (function() {
-      const p = localStorage.getItem('theme-pref');
-      const s = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const t = p === 'dark' || (!p && s) ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
 </head>
 <body>
 
-  <header style="padding: 20px; display: flex; justify-content: space-between; align-items: center;">
-    <h2>Meu Blog</h2>
-    <!-- Elemento Web Customizado -->
-    <ultra-theme-toggle></ultra-theme-toggle>
+  <header>
+    <h2>Dev<span>Blog</span></h2>
+    <button id="theme-btn" class="btn-theme">🌙 Modo Escuro</button>
   </header>
 
-  <script src="theme-toggle.js"></script>
+  <main class="container">
+    
+    <!-- Filtros -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterPosts('all')">Todos</button>
+      <button class="filter-btn" onclick="filterPosts('js')">JavaScript</button>
+      <button class="filter-btn" onclick="filterPosts('css')">CSS</button>
+    </div>
+
+    <!-- Post 1 -->
+    <article class="post" data-category="js">
+      <div class="post-header">
+        <span class="tag">JavaScript</span>
+        <span class="read-time">2 min de leitura</span>
+      </div>
+      <h3>Inversão de Strings Sem Métodos Nativos</h3>
+      <p>Exemplo de loop reverso performático:</p>
+      
+      <div class="code-wrapper">
+        <button class="copy-btn">Copiar</button>
+        <pre><code><span class="kw">function</span> <span class="fn">reverseStr</span>(str) {
+  <span class="kw">let</span> reversed = <span class="str">""</span>;
+  <span class="kw">for</span> (<span class="kw">let</span> i = str.length - 1; i >= 0; i--) {
+    reversed += str[i];
+  }
+  <span class="kw">return</span> reversed;
+}</code></pre>
+      </div>
+    </article>
+
+    <!-- Post 2 -->
+    <article class="post" data-category="css">
+      <div class="post-header">
+        <span class="tag">CSS</span>
+        <span class="read-time">1 min de leitura</span>
+      </div>
+      <h3>Centralização Absoluta Moderna</h3>
+      <p>Técnica usando CSS Grid em apenas duas linhas:</p>
+      
+      <div class="code-wrapper">
+        <button class="copy-btn">Copiar</button>
+        <pre><code>.container {
+  display: grid;
+  place-items: center;
+}</code></pre>
+      </div>
+    </article>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
