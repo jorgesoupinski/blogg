@@ -3,62 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevBlog - Snippets e Código</title>
+  <title>DevBlog - Snippets e Quiz</title>
+
+  <!-- Importação de fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header>
-    <h2>Dev<span>Blog</span></h2>
+    <div class="logo">Dev<span>Blog</span></div>
     <button id="theme-btn" class="btn-theme">🌙 Modo Escuro</button>
   </header>
 
   <main class="container">
     
-    <!-- Filtros -->
-    <div class="filters">
-      <button class="filter-btn active" onclick="filterPosts('all')">Todos</button>
-      <button class="filter-btn" onclick="filterPosts('js')">JavaScript</button>
-      <button class="filter-btn" onclick="filterPosts('css')">CSS</button>
-    </div>
-
     <!-- Post 1 -->
-    <article class="post" data-category="js">
-      <div class="post-header">
-        <span class="tag">JavaScript</span>
-        <span class="read-time">2 min de leitura</span>
-      </div>
-      <h3>Inversão de Strings Sem Métodos Nativos</h3>
-      <p>Exemplo de loop reverso performático:</p>
-      
-      <div class="code-wrapper">
-        <button class="copy-btn">Copiar</button>
-        <pre><code><span class="kw">function</span> <span class="fn">reverseStr</span>(str) {
-  <span class="kw">let</span> reversed = <span class="str">""</span>;
-  <span class="kw">for</span> (<span class="kw">let</span> i = str.length - 1; i >= 0; i--) {
-    reversed += str[i];
-  }
-  <span class="kw">return</span> reversed;
-}</code></pre>
-      </div>
+    <article class="post">
+      <span class="tag">JavaScript</span>
+      <h3>Entendendo o Event Loop</h3>
+      <p>O JavaScript é single-threaded, mas lida com operações assíncronas através do Event Loop e da Task Queue.</p>
     </article>
 
-    <!-- Post 2 -->
-    <article class="post" data-category="css">
-      <div class="post-header">
-        <span class="tag">CSS</span>
-        <span class="read-time">1 min de leitura</span>
-      </div>
-      <h3>Centralização Absoluta Moderna</h3>
-      <p>Técnica usando CSS Grid em apenas duas linhas:</p>
+    <!-- QUIZ INTERATIVO -->
+    <section class="quiz-card">
+      <div class="quiz-header">🎮 Desafio Quick-Tech: Verdadeiro ou Falso?</div>
+      <p class="quiz-question" id="quiz-q">Carregando pergunta...</p>
       
-      <div class="code-wrapper">
-        <button class="copy-btn">Copiar</button>
-        <pre><code>.container {
-  display: grid;
-  place-items: center;
-}</code></pre>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="checkAnswer(true)">Verdadeiro</button>
+        <button class="quiz-btn" onclick="checkAnswer(false)">Falso</button>
       </div>
+
+      <div id="quiz-feedback" class="quiz-feedback"></div>
+      <button id="next-btn" class="quiz-next-btn" onclick="nextQuestion()" style="display: none;">Próxima Pergunta ➔</button>
+    </section>
+
+    <!-- Post 2 -->
+    <article class="post">
+      <span class="tag">CSS</span>
+      <h3>Flexbox vs Grid</h3>
+      <p>Use Flexbox para layouts unidimensionais (linhas ou colunas) e CSS Grid para layouts bidimensionais.</p>
     </article>
 
   </main>
